@@ -211,3 +211,4 @@ You can also simply open an issue with the tag "enhancement". Don't forget to gi
 The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
 
 ([back to top](#top))
+> **Luxe Store:** this fork adds a custom theme layer (`src/assets/css/theme.css`, `src/assets/js/luxe.js`) and updated Twig layouts. Build with `npm run production` before preview or publish.
