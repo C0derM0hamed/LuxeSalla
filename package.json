@@ -12,7 +12,7 @@
   "author": "Luxe Store",
   "dependencies": {
     "@babel/runtime": "^7.28.6",
-    "animejs": "^3.2.1",
+    "animejs": "^4.3.6",
     "fslightbox": "^3.2.0",
     "lite-youtube-embed": "^0.2.0",
     "mmenu-light": "^3.0.9",
