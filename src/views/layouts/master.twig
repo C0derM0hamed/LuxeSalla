@@ -1,0 +1,100 @@
+{# Luxe Store — shared layout. Variables match Twilight / theme-raed. #}
+<!DOCTYPE html>
+<html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ theme.settings.set('placeholder', 'images/placeholder.png') }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    {% set hero_key = theme.settings.get('luxe_hero_image')|default('')|trim %}
+    {% if hero_key|length > 0 %}
+    <link rel="preload" as="image" href="{{ hero_key }}">
+    {% endif %}
+    <script defer data-cfasync="false" crossorigin="anonymous" src="{{ 'product-card.js'|asset }}"></script>
+    <script defer src="{{ 'main-menu.js'|asset }}"></script>
+    {% if theme.settings.get('enable_add_product_toast', true) %}
+        <script defer src="{{ 'add-product-toast.js'|asset }}"></script>
+    {% endif %}
+    {% block head_scripts %}{% endblock %}
+    <script data-cfasync="false">
+        window.header_is_sticky = "{{ theme.settings.get('header_is_sticky', '1') }}";
+        window.imageZoom = "{{ theme.settings.get('imageZoom', '0') }}";
+        window.can_access_wallet = {{ user.can_access_wallet|default(false)|json_encode }};
+        window.enable_more_menu = "{{ theme.settings.get('enable_more_menu', true) }}";
+        window.enable_add_product_toast = "{{ theme.settings.get('enable_add_product_toast', true) }}";
+    </script>
+    {% hook 'head:start' %}
+    {% hook head %}
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ 'app.css'|asset }}">
+    {% if theme.font is defined and theme.font.path is defined and theme.font.path is not null %}
+    <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
+    {% endif %}
+    <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
+    <style>
+        :root {
+            --font-main: var(--font-arabic);
+            --color-primary: {{ theme.color.primary }};
+            --color-primary-dark: {{ theme.color.darker(0.15) }};
+            --color-primary-light: {{ theme.color.lighter(0.15) }};
+            --color-primary-reverse: {{ theme.color.reverse_text }};
+        }
+    </style>
+    {% hook 'head:end' %}
+</head>
+<body id="app" class="theme-luxe theme-luxe-store overflow-x-hidden {{ theme.settings.get('footer_is_dark') ? 'footer-is-dark' : 'footer-is-light' }} {{ theme.settings.get('sticky_add_to_cart') ? 'is-sticky-product-bar' : '' }}{% hook 'body:classes' %}">
+<a href="#main-content" class="luxe-skip-link">تخطي إلى المحتوى</a>
+<noscript>
+    <p>يُرجى تفعيل JavaScript لاستخدام المتجر بشكل كامل.</p>
+</noscript>
+<div class="luxe-app app-inner">
+    {% hook 'body:start' %}
+    {% component 'header.header' %}
+    <main id="main-content" class="luxe-main" role="main">
+    {% block content %}{% endblock %}
+    </main>
+    {% component 'footer.footer' %}
+</div>
+<div class="luxe-overlay" data-luxe-overlay aria-hidden="true"></div>
+<aside class="luxe-cart-drawer" data-luxe-cart-drawer id="luxe-cart-drawer" aria-label="{{ trans('blocks.header.cart') }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <strong>{{ trans('blocks.header.cart') }}</strong>
+        <button type="button" class="luxe-icon-btn" data-luxe-cart-close aria-label="إغلاق">✕</button>
+    </div>
+    <salla-cart-summary class="luxe-salla-shell"></salla-cart-summary>
+</aside>
+<div class="luxe-toast-host" data-luxe-toast-host></div>
+<div class="luxe-nl-popup" data-luxe-newsletter-popup role="dialog" aria-modal="true" aria-label="النشرة">
+    <div class="luxe-nl-popup__box">
+        <button type="button" class="luxe-nl-popup__close" data-luxe-nl-close aria-label="إغلاق">✕</button>
+        <h2 style="margin:0 0 0.5rem;font-size:1.25rem">انضم لنشرتنا البريدية</h2>
+        <p style="font-size:0.875rem;color:var(--color-text-muted)">عروض وتحديثات مباشرة لبريدك</p>
+    </div>
+</div>
+<div class="luxe-modal" data-luxe-quickview-modal role="dialog" aria-modal="true">
+    <div class="luxe-modal__box">
+        <button type="button" class="luxe-nl-popup__close" data-luxe-qv-close style="position:absolute;inset-block-start:0.5rem;inset-inline-end:0.5rem" aria-label="إغلاق">✕</button>
+        <p class="luxe-m-0" style="margin:0">تفاصيل سريعة — اختر أحد المنتجات من المتجر</p>
+    </div>
+</div>
+{% set wa = theme.settings.get('luxe_whatsapp_number', '966500000000')|default('966500000000') %}
+{% set wmsg = theme.settings.get('luxe_whatsapp_message', '')|url_encode %}
+<a class="luxe-whatsapp" href="https://wa.me/{{ wa }}?text={{ wmsg }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">&#128222;</a>
+<button type="button" class="luxe-backtop" data-luxe-backtop aria-label="الرجوع للأعلى">&#8593;</button>
+{% hook 'body:end' %}
+{% if theme.settings.get('enable_add_product_toast', true) %}
+    <salla-add-product-toast></salla-add-product-toast>
+{% endif %}
+<script defer crossorigin="anonymous" src="{{ 'app.js'|asset }}"></script>
+<salla-offer-modal></salla-offer-modal>
+<salla-search></salla-search>
+<salla-login-modal></salla-login-modal>
+{% if store.scope is defined and store.scope %}
+    <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
+{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

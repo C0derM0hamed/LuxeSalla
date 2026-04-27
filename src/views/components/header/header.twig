@@ -1,0 +1,48 @@
+{#
+| cart             | object  |
+| cart.items_count | int     |
+#}
+{% set show_top = theme.settings.get('luxe_show_topbar', true) %}
+{% set top_text = theme.settings.get('luxe_topbar_text', 'شحن مجاني للطلبات فوق 200 ريال') %}
+<header class="luxe-topbar" data-luxe-topbar {{ not show_top ? 'hidden' : '' }}>
+  <div class="luxe-container" style="position:relative;overflow:hidden">
+    <div class="luxe-topbar__inner">
+      <span>{{ top_text }}</span>
+    </div>
+    <button type="button" class="luxe-topbar__close" data-luxe-topbar-close aria-label="إغلاق الإعلان">✕</button>
+  </div>
+</header>
+<header class="luxe-header" data-luxe-header id="luxe-header">
+  <div class="luxe-container">
+    <div class="luxe-header__row">
+      <a class="luxe-mburger mburger mburger--collapse leading-none" href="#mobile-menu" aria-label="القائمة">
+        <i class="sicon-menu" style="font-size:1.75rem"></i>
+      </a>
+      <a class="luxe-header__logo" href="{{ store.url }}">
+        <img src="{{ store.logo|cdn(175) }}" width="180" height="56" alt="{{ store.name }}" loading="eager" decoding="async" fetchpriority="high">
+        {% if is_page('index') %}
+          <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">{{ store.name }}</h1>
+        {% else %}
+          <span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">{{ store.name }}</span>
+        {% endif %}
+      </a>
+      <div class="luxe-header__search">
+        <salla-search inline oval height="44"></salla-search>
+      </div>
+      <div class="luxe-header__actions">
+        {% if store.settings.is_multilingual|default(false) or store.settings.currencies_enabled|default(false) %}
+          <salla-localization-modal show-trigger></salla-localization-modal>
+        {% endif %}
+        <salla-login-button></salla-login-button>
+        <salla-user-menu avatar-only show-header show-trigger></salla-user-menu>
+        <button type="button" class="luxe-icon-btn" data-luxe-cart-open aria-label="{{ trans('blocks.header.cart') }}">
+          <i class="sicon-shopping-bag"></i>
+        </button>
+      </div>
+    </div>
+    <div class="luxe-nav-desktop" style="display:none;padding-block:var(--space-2)">
+      <custom-main-menu></custom-main-menu>
+    </div>
+  </div>
+</header>
+<salla-menu source="header" is-sidebar is-mobile id="mobile-menu"></salla-menu>

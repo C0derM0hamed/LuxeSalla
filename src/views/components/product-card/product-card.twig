@@ -1,0 +1,35 @@
+{#
+| product | Product |
+#}
+<article class="luxe-pcard" data-luxe-pcard>
+  <a class="luxe-pcard__media" href="{{ product.url }}">
+    {% if product.is_on_sale and product.discount_percentage %}
+      <span class="luxe-pcard__badge">-{{ product.discount_percentage }}</span>
+    {% endif %}
+    {% if product.label is defined and product.label %}
+      <span class="luxe-pcard__label">{{ product.label }}</span>
+    {% endif %}
+    {% set thumb = product.image is defined and product.image.url is defined ? product.image.url : (product.thumbnail|default('')) %}
+    <img src="{{ thumb }}" alt="{{ product.name }}" loading="lazy" decoding="async" width="400" height="400">
+    <div class="luxe-pcard__overlay">
+      <salla-add-to-cart product-id="{{ product.id }}"></salla-add-to-cart>
+    </div>
+  </a>
+  <div class="luxe-pcard__body">
+    <a href="{{ product.url }}" class="luxe-pcard__name" style="text-decoration:none;color:inherit">{{ product.name }}</a>
+    <div class="luxe-pcard__prices">
+      {% if product.sale_price is defined and product.sale_price %}
+        <span class="luxe-pcard__price">{{ product.sale_price|money }}</span>
+        <span class="luxe-pcard__old">{{ product.regular_price|default(product.price)|money }}</span>
+      {% else %}
+        <span class="luxe-pcard__price">{{ product.price|money }}</span>
+      {% endif %}
+    </div>
+    {% if product.rating %}
+    <div class="luxe-pcard__rating">
+      <salla-rating-stars value="{{ product.rating.stars }}" reviews="{{ product.rating.count }}"></salla-rating-stars>
+    </div>
+    {% endif %}
+    <salla-button-wishlist product-id="{{ product.id }}"></salla-button-wishlist>
+  </div>
+</article>

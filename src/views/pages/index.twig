@@ -1,0 +1,165 @@
+{#
+| page | object |
+#}
+{% extends "layouts.master" %}
+{% set hero_t = theme.settings.get('luxe_hero_title', 'اكتشف أحدث التشكيلات') %}
+{% set hero_s = theme.settings.get('luxe_hero_subtitle', '') %}
+{% set hero_img = theme.settings.get('luxe_hero_image', '')|default('') %}
+{% set cta = theme.settings.get('luxe_hero_cta_text', 'تسوق الآن') %}
+{% set cta_url = theme.settings.get('luxe_hero_cta_url', '')|default(store.url) %}
+{% set flash_on = theme.settings.get('luxe_show_flash_sale', true) %}
+{% set flash_end = theme.settings.get('luxe_flash_sale_end', '2026-12-31T23:59:59') %}
+{% block content %}
+<article>
+  <section class="luxe-hero" data-luxe-hero>
+    <div class="luxe-hero__bg" style="{% if hero_img %}background-image:url('{{ hero_img }}');{% endif %}"></div>
+    <div class="luxe-hero__mesh" aria-hidden="true"></div>
+    <div class="luxe-hero__particles" aria-hidden="true"></div>
+    <div class="luxe-hero__content">
+      <h1 data-luxe-reveal>{{ hero_t }}</h1>
+      {% if hero_s|length > 0 %}
+        <p data-luxe-reveal>{{ hero_s }}</p>
+      {% endif %}
+      <div class="luxe-cta-group">
+        <a class="luxe-btn luxe-btn--primary" href="{{ cta_url|default(store.url) }}">{{ cta }}</a>
+        <a class="luxe-btn luxe-btn--ghost" href="{{ store.url }}/categories">التصنيفات</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="luxe-section" data-luxe-reveal>
+    <div class="luxe-container">
+      <div class="luxe-section__head">
+        <h2>تسوق حسب التصنيف</h2>
+        <p>اختر التصنيف المناسب لك</p>
+      </div>
+      <div class="luxe-cats" style="padding-block:var(--space-2)">
+        <salla-menu source="header" is-sidebar="false" class="luxe-salla-shell" style="min-width:100%"></salla-menu>
+      </div>
+    </div>
+  </section>
+
+  <section class="luxe-section luxe-section--alt" data-luxe-reveal>
+    <div class="luxe-container">
+      <div class="luxe-section__head">
+        <h2>منتجات مميزة</h2>
+        <p>أحدث المنتجات في المتجر</p>
+      </div>
+      <salla-products-list source="latest" class="luxe-salla-shell luxe-prod-grid" limit="8"></salla-products-list>
+    </div>
+  </section>
+
+  {% if flash_on %}
+  <section class="luxe-container" data-luxe-reveal>
+    <div class="luxe-flash" data-luxe-countdown data-end="{{ flash_end }}">
+      <div class="luxe-flash__grid">
+        <div>
+          <h2 style="margin:0 0 var(--space-2);font-size:var(--font-size-2xl)">تنزيلات سريعة</h2>
+          <p style="opacity:0.9;margin:0">تخفيضات لفترة محدودة</p>
+        </div>
+        <div class="luxe-countdown" aria-label="العد التنازلي">
+          <div class="luxe-cd"><span data-cd-days>00</span><small>يوم</small></div>
+          <div class="luxe-cd"><span data-cd-hours>00</span><small>ساعة</small></div>
+          <div class="luxe-cd"><span data-cd-minutes>00</span><small>دقيقة</small></div>
+          <div class="luxe-cd"><span data-cd-seconds>00</span><small>ثانية</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="luxe-section" data-luxe-reveal>
+    <div class="luxe-container">
+      <div class="luxe-section__head">
+        <h2>الأكثر مبيعاً</h2>
+      </div>
+      <salla-products-slider source="most_sales" block-title="الأكثر مبيعاً" class="luxe-salla-shell"></salla-products-slider>
+    </div>
+  </section>
+
+  <section class="luxe-section luxe-section--alt" data-luxe-reveal>
+    <div class="luxe-container">
+      <p class="luxe-section__head" style="font-weight:700">وثوقك يهمنا</p>
+      <div class="luxe-trust">
+        <div class="luxe-trust__item">
+          <span class="luxe-trust__icon" aria-hidden="true">🚚</span>
+          <span>شحن مجاني</span>
+        </div>
+        <div class="luxe-trust__item">
+          <span class="luxe-trust__icon" aria-hidden="true">↩</span>
+          <span>إرجاع سهل خلال 30 يوم</span>
+        </div>
+        <div class="luxe-trust__item">
+          <span class="luxe-trust__icon" aria-hidden="true">🔒</span>
+          <span>دفع آمن 100%</span>
+        </div>
+        <div class="luxe-trust__item">
+          <span class="luxe-trust__icon" aria-hidden="true">⏰</span>
+          <span>دعم 24/7</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="luxe-section" data-luxe-reveal>
+    <div class="luxe-container" data-luxe-testimonials>
+      <div class="luxe-section__head">
+        <h2>آراء العملاء</h2>
+      </div>
+      <div class="luxe-testi">
+        <div class="luxe-testimonial luxe-testimonial--active" id="luxe-t1">
+          <p>«تجربة شراء ممتازة وتوصيل سريع.»</p>
+          <span>— عميل</span>
+        </div>
+        <div class="luxe-testimonial" id="luxe-t2">
+          <p>«جودة عالية وأسعار تنافسية.»</p>
+          <span>— عميل</span>
+        </div>
+        <div class="luxe-testimonial" id="luxe-t3">
+          <p>«واجهة سهلة ودعم متجاوب.»</p>
+          <span>— عميل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="luxe-container" data-luxe-reveal>
+    <div class="luxe-nl-cta" data-luxe-reveal>
+      <h2 style="margin:0 0 var(--space-2)">انضم لنشرتنا</h2>
+      <p style="opacity:0.9;margin:0">واستلم العروض أولاً بأول</p>
+      <form class="luxe-nl-cta__form" onsubmit="return false">
+        <label class="visually-hidden" for="luxe-nl-email">البريد</label>
+        <input type="email" id="luxe-nl-email" name="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit" class="luxe-btn luxe-btn--primary">اشتراك</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="luxe-section" data-luxe-reveal>
+    <div class="luxe-container">
+      <div class="luxe-section__head">
+        <h2>علامات تجارية</h2>
+      </div>
+      <div class="luxe-brands" data-luxe-brands>
+        <div class="luxe-brands__track" data-luxe-brands-track>
+          <div class="luxe-brands__item"><img src="https://via.placeholder.com/120x40?text=Brand+A" width="120" height="40" alt="" loading="lazy" decoding="async"></div>
+          <div class="luxe-brands__item"><img src="https://via.placeholder.com/120x40?text=Brand+B" width="120" height="40" alt="" loading="lazy" decoding="async"></div>
+          <div class="luxe-brands__item"><img src="https://via.placeholder.com/120x40?text=Brand+C" width="120" height="40" alt="" loading="lazy" decoding="async"></div>
+          <div class="luxe-brands__item"><img src="https://via.placeholder.com/120x40?text=Brand+D" width="120" height="40" alt="" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="luxe-section" data-luxe-reveal>
+    <div class="luxe-container">
+      <h2 class="luxe-section__head" style="text-align:center">شاهدت مؤخراً</h2>
+      <p id="luxe-recent-hint" style="text-align:center;color:var(--color-text-muted);font-size:var(--font-size-sm)">سُجلت عند زيارة صفحات المنتجات</p>
+      <salla-products-list source="latest" class="luxe-salla-shell" limit="4"></salla-products-list>
+    </div>
+  </section>
+</article>
+{% endblock %}
+{% block scripts %}
+  <script defer src="{{ 'home.js'|asset }}"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+<footer class="luxe-footer" aria-label="footer">
+  <div class="luxe-container">
+    <div class="luxe-footer__grid">
+      <div>
+        <a href="{{ link('/') }}" style="text-decoration:none;color:inherit">
+          <h3 style="font-size:var(--font-size-xl);margin:0 0 var(--space-4)">{{ store.name }}</h3>
+        </a>
+        {% if store.description %}
+          <div style="font-size:var(--font-size-sm);line-height:1.7;opacity:0.9;margin-bottom:var(--space-6)">
+            {{ store.description|raw }}
+          </div>
+        {% endif %}
+        <div class="luxe-footer__social">
+          <salla-social class="luxe-salla-shell"></salla-social>
+        </div>
+      </div>
+      <div>
+        <h3>{{ trans('blocks.footer.pages_links') }}</h3>
+        <salla-menu source="footer" class="luxe-salla-shell"></salla-menu>
+      </div>
+      <div>
+        <h3>تواصل معنا</h3>
+        <salla-contacts class="luxe-salla-shell"></salla-contacts>
+      </div>
+      <div>
+        <h3>حمّل التطبيق</h3>
+        <salla-apps-icons class="luxe-salla-shell"></salla-apps-icons>
+        <div class="luxe-footer__pay" style="margin-top:var(--space-4)">
+          <span>mada</span><span>Visa</span><span>Mastercard</span><span>Apple Pay</span>
+        </div>
+      </div>
+    </div>
+    <div class="luxe-footer__bottom">
+      <span>{% hook copyright %}</span>
+      <div style="margin-top:var(--space-4)">
+        <salla-payments class="luxe-salla-shell"></salla-payments>
+      </div>
+    </div>
+  </div>
+</footer>
